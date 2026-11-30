@@ -283,13 +283,16 @@ grep -qx 'gpg secret keys: 0' <<<"$log" || { echo "EX-35: the Job found a gpg ke
 grep -qx "revealed sha256: $sum" <<<"$log" || { echo "EX-35: the Job revealed something else than CI ($sum)" >&2; exit 1; }
 echo "EX-35: the Job revealed what CI revealed, sha256 $sum"
 
-# EX-35: refused logins and reveals.
-echo "EX-35: default policy only: $(refused 'Permission Denied[^"]*' 'a reveal with the default policy only' \
+# EX-35: refused logins and reveals. refused runs in an assignment, where
+# set -e sees its exit status; as an argument of echo it would not.
+denied=$(refused 'Permission Denied[^"]*' 'a reveal with the default policy only' \
   env VAULT_ADDR="$url" VAULT_TOKEN="$(bao token create -policy=default -field=token)" \
-  "${py[@]}" kapitan refs --reveal -f "$secret" --refs-path "$tmp/refs")"
-echo "EX-35: AppRole ci-strict without the default policy: $(refused 'Vault Authentication Error[^"]*' \
+  "${py[@]}" kapitan refs --reveal -f "$secret" --refs-path "$tmp/refs")
+echo "EX-35: default policy only: $denied"
+denied=$(refused 'Vault Authentication Error[^"]*' \
   'a reveal without the default policy' env VAULT_ADDR="$url" VAULT_TOKEN="$(approle ci-strict)" \
-  "${py[@]}" kapitan refs --reveal -f "$secret" --refs-path "$tmp/refs")"
+  "${py[@]}" kapitan refs --reveal -f "$secret" --refs-path "$tmp/refs")
+echo "EX-35: AppRole ci-strict without the default policy: $denied"
 other=$(kubectl -n deployer create token other)
 code=$(JWT=$other jq -n '{role: "deployer", jwt: env.JWT}' |
   curl -sS -o "$tmp/login" -w '%{http_code}' --data @- "$url/v1/auth/kubernetes/login")
