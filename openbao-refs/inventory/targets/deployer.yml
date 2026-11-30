@@ -33,6 +33,7 @@ parameters:
             curl -fsS --max-time 30 --data @- "$VAULT_ADDR/v1/auth/kubernetes/login" |
             python3 -c 'import json, sys; print(json.load(sys.stdin)["auth"]["client_token"])')
           export VAULT_TOKEN
+          command -v gpg >/dev/null
           echo "gpg secret keys: $(gpg --list-secret-keys --with-colons 2>/dev/null | grep -c '^sec' || true)"
           revealed=$(kapitan refs --reveal -f /checkout/compiled/app-secret.yml --refs-path /checkout/refs)
           echo "revealed sha256: $(printf '%s\n' "$revealed" | sha256sum | cut -d' ' -f1)"
