@@ -62,7 +62,7 @@ env:
   KCL_SHA256: 37c8bf8e965f3f04f512a46fdb1ba471174d7d4592a831123115bcedb77d2633
   # renovate: datasource=node-version depName=node
   NODE_VERSION: 26.14.0
-  NODE_SHA256: 5c063e46bab0fbc1c17cc445d7ff129cbdcd0471be6ed83b6ab864f8143bc864
+  NODE_SHA256: 9d71dc178e15eb59247e7acfc863b1ad501d0c8feffbec81ff775d43cfb0e8f1
   # renovate: datasource=github-release-attachments depName=google/gvisor
   GVISOR_RELEASE: release-20261102.0
   GVISOR_SHA512: 3c400f72be459b57b99b1c4f69be96bcd67eef3caf2078e595fc98e688b6b9a3af7802646b3dde7da8a9aba96d34f86be303e0430c7868ab2d13becdd403c0c1
