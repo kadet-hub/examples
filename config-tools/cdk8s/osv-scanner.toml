@@ -1,0 +1,10 @@
+# EX-3f: advisories without a usable fix.
+[[IgnoredVulns]]
+id = "GHSA-g3hv-75wg-m249"
+ignoreUntil = 2027-03-07T00:00:00Z
+reason = "minimatch 9.0.9 is bundled inside cdk8s-plus-33 2.5.63, the latest release (checked 2026-12-07), so neither the lock nor an override can move it to 11.0.1. Dev dependency of cdk8s-cli, used by cdk8s synth only."
+
+[[IgnoredVulns]]
+id = "GHSA-c859-jr93-m5j4"
+ignoreUntil = 2027-03-07T00:00:00Z
+reason = "Same bundled minimatch 9.0.9 in cdk8s-plus-33 2.5.63 as GHSA-g3hv-75wg-m249 (checked 2026-12-07)."
