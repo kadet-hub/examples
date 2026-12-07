@@ -1991,10 +1991,10 @@ in a server-side dry run only.
 The Kyverno policies come from kyverno/policies, which publishes no
 release or tag, only a release branch per Kyverno minor version. `check`
 downloads the repository's archive at the commit `KYVERNO_POLICIES_COMMIT`,
-the head of `release-1.19` when it was pinned, and uses the ValidatingPolicy
+the head of `release-1.20` when it was pinned, and uses the ValidatingPolicy
 versions: `best-practices-vpol/disallow-latest-tag`,
 `best-practices-vpol/require-pod-requests-limits` and every policy under
-`pod-security-vpol/baseline` and `pod-security-vpol/restricted`, 18 files at
+`pod-security-vpol/baseline` and `pod-security-vpol/restricted`, 21 files at
 that commit. They ship with `validationActions: [Audit]`. The ClusterPolicy
 versions in `best-practices/` and `pod-security/` were not chosen, because
 the Kyverno CLI 1.19.2 warns that `kyverno.io/v1 ClusterPolicy is

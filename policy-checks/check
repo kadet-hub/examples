@@ -36,8 +36,8 @@ indent() { sed 's/^/  /'; }
 KYVERNO_VERSION=v1.20.0
 KYVERNO_SHA256=a93cbe980ce77142f6a5b2c0fdee72a2aaa7b1d0434116d2adbed1909dc9483e
 # renovate: datasource=github-digest depName=kyverno/policies
-KYVERNO_POLICIES_COMMIT=282e77f6d54e1e1a636190ff2dacc3d02c2d689c # release-1.19
-cli=v$(kyverno version | sed -n 's/^Version: //p')
+KYVERNO_POLICIES_COMMIT=3a7e5e95cb2e19c91e928dbc232a5c182903fe53 # release-1.20
+cli=$(kyverno version | sed -n 's/^Version: v\{0,1\}/v/p') # 1.20 prints the v, 1.19 did not
 if [[ $cli != "$KYVERNO_VERSION" ]]; then
   echo "EX-27: the Kyverno CLI is $cli, the cluster would run $KYVERNO_VERSION" >&2
   exit 1
