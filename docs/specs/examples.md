@@ -2020,9 +2020,9 @@ Deployment's pod labels, which takes two files at once.
   - `kyverno apply` with the policies and `--resource` for every file of
     `compliant` exits 0;
   - the same for `noncompliant` exits non-zero and reports
-    `disallow-latest-tag`, `require-requests-limits` and
-    `disallow-privileged-containers` for the Deployment `web`, and not
-    `restrict-seccomp-strict`;
+    `disallow-latest-tag`, `require-requests-limits`,
+    `disallow-privileged-containers` and `restrict-seccomp-strict` for the
+    Deployment `web`;
   - `kyverno apply` with `--resource=compiled` applies the policies to 0
     resources and exits 0;
   - `conftest test --combine` with `policy/` exits 0 for
@@ -2036,11 +2036,10 @@ Deployment's pod labels, which takes two files at once.
   not those of its subdirectories, and Kapitan writes a target's objects
   into a subdirectory per namespace. `check` therefore names every file.
 
-  `restrict-seccomp-strict` at the pinned commit reads a missing
-  `seccompProfile` as `RuntimeDefault`, so it passes `noncompliant`, whose
-  pod sets no seccomp profile. The Pod Security Standards' restricted
-  profile forbids the absence of a profile. The post says so, and `check`
-  fails once the policy changes.
+  `noncompliant`'s pod sets no seccomp profile, which the Pod Security
+  Standards' restricted profile forbids. `restrict-seccomp-strict` on
+  `release-1.19` read a missing `seccompProfile` as `RuntimeDefault` and
+  passed the pod. On `release-1.20` it reports the pod.
 
   - Test: `examples` workflow, job `policy-checks`; `manual:` with the
     resources removed from `compliant`, `check` failed on
@@ -2053,7 +2052,7 @@ Deployment's pod labels, which takes two files at once.
     282e77f on `renovate/kyverno-policies-digest` with the policies pin set
     back to 790d5e5, and v1.19.2 and v0.71.1 with the sha256 of their
     linux x86_64 archives with the CLI at v1.19.1 and conftest at v0.71.0
-  - Since: #148
+  - Since: #148; `restrict-seccomp-strict` reported: #246
 
 - EX-27a: `policy-checks/check` MUST fail unless, in a new kind cluster
   with Kyverno from the `install.yaml` of the CLI's version and the same

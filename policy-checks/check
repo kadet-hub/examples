@@ -125,20 +125,15 @@ if out=$(kyverno_apply noncompliant); then
   echo "EX-27: Kyverno passed noncompliant" >&2
   exit 1
 fi
-for policy in disallow-latest-tag require-requests-limits disallow-privileged-containers; do
+# From release-1.20 the vpol restrict-seccomp-strict reports a missing
+# seccompProfile, as the restricted profile requires.
+for policy in disallow-latest-tag require-requests-limits disallow-privileged-containers restrict-seccomp-strict; do
   grep -q "^policy $policy -> resource noncompliant/Deployment/web failed:" <<<"$out" || {
     echo "$out" >&2
     echo "EX-27: Kyverno did not report $policy for noncompliant" >&2
     exit 1
   }
 done
-# The vpol restrict-seccomp-strict reads a missing seccompProfile as
-# RuntimeDefault; the restricted profile forbids the absence of a profile.
-if grep -q '^policy restrict-seccomp-strict -> ' <<<"$out"; then
-  echo "$out" >&2
-  echo "EX-27: restrict-seccomp-strict now fails noncompliant, which sets no seccomp profile; the post says it passes" >&2
-  exit 1
-fi
 echo "EX-27: kyverno apply on noncompliant exited non-zero:"
 indent <<<"$out"
 
