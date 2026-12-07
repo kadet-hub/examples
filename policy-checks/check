@@ -232,8 +232,10 @@ for f in "${policies[@]}"; do
   args+=(-f "$f")
 done
 apply "${args[@]}"
-kubectl wait --for=jsonpath='{.status.conditionStatus.ready}'=true validatingpolicies.policies.kyverno.io \
-  --all --timeout=60s >/dev/null
+# EX-27a: admission needs the webhook, not ready, which from Kyverno 1.20
+# also needs reporting permissions that install.yaml does not grant.
+kubectl wait --for=jsonpath="{.status.conditionStatus.conditions[?(@.type=='WebhookConfigured')].status}"=True \
+  validatingpolicies.policies.kyverno.io --all --timeout=60s >/dev/null
 apply -f compiled/noncompliant/noncompliant-namespace.yml
 
 # EX-27a: the noncompliant Deployment through admission, without creating

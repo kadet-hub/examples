@@ -2074,6 +2074,14 @@ Deployment's pod labels, which takes two files at once.
   the admitted one shows Kyverno auditing and not a webhook that is not
   configured yet.
 
+  Before the first dry run `check` waits for each policy's condition
+  `WebhookConfigured`, not for its `ready`. From Kyverno 1.20 a policy is
+  `ready` only once the reports controller may read every resource it
+  matches. The pod-security policies of `release-1.20` match
+  `pods/ephemeralcontainers`, which the reports controller's ClusterRole
+  in `install.yaml` 1.20.0 does not grant, so `ready` stays false while
+  admission already enforces them.
+
   Not tested: the workflow template `.github/workflows/policy.yml`, which
   needs a repository whose root the consumer workflow compiles; whether the
   consumer workflow's output rules (registry SEC-12) stop `noncompliant` on
@@ -2082,8 +2090,12 @@ Deployment's pod labels, which takes two files at once.
 
   Related: EX-4, EX-6, EX-12
 
-  - Test: `examples` workflow, job `policy-checks`
-  - Since: #148
+  - Test: `examples` workflow, job `policy-checks`; `manual:` on kind with
+    Kyverno 1.20.0, 17 of 21 policies stayed `ready: false` with
+    `RBACPermissionsGranted` False for `pods/ephemeralcontainers`, the
+    `WebhookConfigured` wait passed and a privileged `podinfo:latest`
+    Deployment was denied (2026-12-07)
+  - Since: #148; `WebhookConfigured` wait: #246
 
 ## Kapitan refs and External Secrets
 
