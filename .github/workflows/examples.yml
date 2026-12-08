@@ -17,8 +17,8 @@ permissions: {}
 # pins job checks the others against their publisher's checksum file.
 env:
   # renovate: datasource=github-release-attachments depName=astral-sh/uv
-  UV_VERSION: 0.13.9
-  UV_SHA256: a7fbaff2b9a271d85c1bdb540941090fd1ce011797b4abeb48e4dcd39c2471d5
+  UV_VERSION: 0.13.13
+  UV_SHA256: f5721ccf97321af0b405ca7d615a830a332848e3dfb293bcd93e95c829ab37a9
   # renovate: datasource=github-release-attachments depName=oras-project/oras
   ORAS_VERSION: v1.4.0
   ORAS_SHA256: d8e1dce2fd8ce996f1d901845b688eb0cf505a6082897606f053825bb47935d1
