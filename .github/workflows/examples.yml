@@ -29,8 +29,8 @@ env:
   HELM_VERSION: v4.3.2
   HELM_SHA256: d1c0278d46beab79582d7e50f5b3dc206944ba8e577cde618513fd07daa53983
   # renovate: datasource=github-release-attachments depName=helmfile/helmfile
-  HELMFILE_VERSION: v1.8.5
-  HELMFILE_SHA256: e10344a4e6121689265c8fbe8ce96977b4722a9f953db862014a08b99938c333
+  HELMFILE_VERSION: v1.8.7
+  HELMFILE_SHA256: 33ce9d7507fb631a59361fb78878e48050932326f26b8a1e3946d774b6623bc2
   # renovate: datasource=docker depName=registry.k8s.io/kustomize/kustomize
   KUSTOMIZE_IMAGE: registry.k8s.io/kustomize/kustomize:v5.8.3@sha256:429eda4a1c76a7de458d0c4ca3ded9b5d764899ff6bdaeccc1d98b1b6ee873e4
   # renovate: datasource=github-release-attachments depName=pulumi/pulumi
