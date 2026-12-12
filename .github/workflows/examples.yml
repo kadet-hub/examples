@@ -26,8 +26,8 @@ env:
   KUBECONFORM_VERSION: v0.8.0
   KUBECONFORM_SHA256: 9bc2bffbf71f261128533edaf912153948b7ff238f9a531ae6d34466ec287883
   # renovate: datasource=github-releases depName=helm/helm
-  HELM_VERSION: v4.3.2
-  HELM_SHA256: d1c0278d46beab79582d7e50f5b3dc206944ba8e577cde618513fd07daa53983
+  HELM_VERSION: v4.3.3
+  HELM_SHA256: 6cdf79e68da335e67f615c89c9ff090ff4733dbfef5ee8fd5f93ffbdd7460656
   # renovate: datasource=github-release-attachments depName=helmfile/helmfile
   HELMFILE_VERSION: v1.8.7
   HELMFILE_SHA256: 33ce9d7507fb631a59361fb78878e48050932326f26b8a1e3946d774b6623bc2
