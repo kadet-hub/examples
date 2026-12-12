@@ -63,7 +63,7 @@ as a failed run. A pull request runs the scripts of the example folders it
 changes. Renovate updates versions and digests; for pins Renovate cannot hash,
 the `pins` job prints the new hash on the Renovate PR.
 
-Requirements: [docs/specs/examples.md](docs/specs/examples.md).
+Requirements: [docs/specs/README.md](docs/specs/README.md).
 
 ## License
 

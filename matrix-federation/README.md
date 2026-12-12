@@ -48,4 +48,4 @@ public DNS record does for a real server.
 | `tests/federate.sh` | the join, the messages and the two failing joins |
 
 The spec is EX-33 and EX-33a in
-[docs/specs/examples.md](../docs/specs/examples.md).
+[docs/specs/applications.md](../docs/specs/applications.md).

@@ -10,7 +10,7 @@ default them, and fails unless they are equal outside RBAC, grant the same
 permissions and the Kapitan side works on its own cluster. kube-prometheus-stack
 is compared by what both sides do on their own kind cluster instead. It
 prints the lines each side asks you to maintain. What is compared and what
-is normalized is in [docs/specs/examples.md](../docs/specs/examples.md)
+is normalized is in [docs/specs/tool-comparisons.md](../docs/specs/tool-comparisons.md)
 (EX-13, EX-13a).
 
 | Chart | Version | Kapitan side works when |

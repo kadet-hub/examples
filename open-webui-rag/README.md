@@ -49,4 +49,4 @@ the models into Ollama, 398 MB for `qwen2.5:0.5b` and 274 MB for
 `nomic-embed-text:v1.5`.
 
 The spec is EX-31 and EX-31a in
-[docs/specs/examples.md](../docs/specs/examples.md).
+[docs/specs/applications.md](../docs/specs/applications.md).
