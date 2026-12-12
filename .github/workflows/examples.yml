@@ -1459,6 +1459,25 @@ jobs:
             "https://dl.k8s.io/release/$v/bin/linux/amd64/kubectl"
           exit "$status"
 
+  specs:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Every ID is defined once (EX-36)
+        run: |
+          set -o pipefail
+          twice=$(grep -hoE '^- [A-Z]+-[0-9]+[a-z]*:' docs/specs/*.md | sort | uniq -d)
+          if [[ -n $twice ]]; then
+            echo "::error::defined more than once:"
+            grep -nE "^($(paste -sd '|' <<<"$twice"))" docs/specs/*.md
+            exit 1
+          fi
+
   # EX-16: the one required check. Every other job goes into needs.
   ci:
     needs:
@@ -1496,6 +1515,7 @@ jobs:
       - openbao-refs
       - advisories
       - pins
+      - specs
     if: always()
     runs-on: ubuntu-24.04
     timeout-minutes: 5

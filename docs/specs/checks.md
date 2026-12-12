@@ -204,6 +204,17 @@ schedule instead of trusting the state on the publishing day.
     `advisories` failed
   - Since: #88
 
+- EX-36: CI MUST fail when `docs/specs/` defines an ID more than once.
+
+  Two branches can add the same ID in two files and merge without a
+  conflict. The job `specs` runs on every trigger. On a pull request it
+  reads the merge commit. Two pull requests that are checked at the same
+  time and then both merged fail on the push to `main`.
+
+  - Test: `examples` workflow, job `specs`; `manual:` it exits 1 and names
+    both lines when EX-17 is also defined in `secrets.md`
+  - Since: this change
+
 - EX-12: CI MUST deploy every workload that an example renders to run to
   a new kind cluster and fail unless the workload becomes ready.
 
@@ -419,7 +430,7 @@ runs from the default branch only.
 
 | Path | Content |
 |---|---|
-| `.github/workflows/examples.yml` | One job per example, tool versions, sha256 and images in `env`; job `changes` (EX-2a), `pins` (EX-3), `advisories` (EX-3f), `ci` (EX-16); `concurrency` (EX-34) |
+| `.github/workflows/examples.yml` | One job per example, tool versions, sha256 and images in `env`; job `changes` (EX-2a), `pins` (EX-3), `advisories` (EX-3f), `specs` (EX-36), `ci` (EX-16); `concurrency` (EX-34) |
 | `.github/workflows/compile-diff.yml`, `.github/workflows/compile-diff-comment.yml` | compile diff of `first-platform` on pull requests, pinned to a registry commit (EX-25) |
 | `apiserver-dry-run/.github/workflows/dry-run.yml`, `first-platform/.github/workflows/compile.yml` | Templates shown in the posts; GitHub does not run them here |
 | `talos-machine-config/` | One Kapitan project, target `lab` with three Talos nodes; `check` verifies the generator, fills the refs, compiles and runs `talosctl validate` |
