@@ -419,8 +419,17 @@ for _ in $(seq 30); do
   curl -fsS -o /dev/null http://127.0.0.1:13000/api/health 2>/dev/null && break
   sleep 1
 done
-curl -fsS -u "$creds" -G http://127.0.0.1:13000/api/datasources/proxy/uid/prometheus/api/v1/query \
-  --data-urlencode 'query=up{namespace="podinfo"}' | jq -e "$up" >/dev/null || {
+# Grafana 13 updates its data source plugins after it started and answers 404
+# for a data source while its plugin is replaced.
+proxied() {
+  curl -fsS -u "$creds" -G http://127.0.0.1:13000/api/datasources/proxy/uid/prometheus/api/v1/query \
+    --data-urlencode 'query=up{namespace="podinfo"}' | jq -e "$up" >/dev/null
+}
+for _ in $(seq 30); do
+  proxied 2>/dev/null && break
+  sleep 2
+done
+proxied || {
   echo "EX-18: Grafana's data source prometheus does not return podinfo" >&2
   exit 1
 }

@@ -1470,6 +1470,12 @@ so none of them is in the repository.
   `generators.external-secrets.io`, so `check` names the Grafana
   Operator's kinds with their group.
 
+  Grafana 13 updates its bundled data source plugins in the background
+  after it started. While it replaces the plugin `prometheus`, the data
+  source proxy answers 404 "Unable to find datasource plugin", for about
+  four seconds in a local run of 13.2.4. `check` therefore asks for up to
+  a minute before it fails.
+
   `velero install` 1.18.4 names the plugin's init container
   `velero-velero-plugin-for-aws:v1-14-4` for an image given as
   `tag@digest`, which the API server rejects. `check` renders the install
