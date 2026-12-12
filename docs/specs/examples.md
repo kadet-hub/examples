@@ -1991,10 +1991,10 @@ in a server-side dry run only.
 The Kyverno policies come from kyverno/policies, which publishes no
 release or tag, only a release branch per Kyverno minor version. `check`
 downloads the repository's archive at the commit `KYVERNO_POLICIES_COMMIT`,
-the head of `release-1.19` when it was pinned, and uses the ValidatingPolicy
+the head of `release-1.20` when it was pinned, and uses the ValidatingPolicy
 versions: `best-practices-vpol/disallow-latest-tag`,
 `best-practices-vpol/require-pod-requests-limits` and every policy under
-`pod-security-vpol/baseline` and `pod-security-vpol/restricted`, 18 files at
+`pod-security-vpol/baseline` and `pod-security-vpol/restricted`, 21 files at
 that commit. They ship with `validationActions: [Audit]`. The ClusterPolicy
 versions in `best-practices/` and `pod-security/` were not chosen, because
 the Kyverno CLI 1.19.2 warns that `kyverno.io/v1 ClusterPolicy is
@@ -2020,9 +2020,9 @@ Deployment's pod labels, which takes two files at once.
   - `kyverno apply` with the policies and `--resource` for every file of
     `compliant` exits 0;
   - the same for `noncompliant` exits non-zero and reports
-    `disallow-latest-tag`, `require-requests-limits` and
-    `disallow-privileged-containers` for the Deployment `web`, and not
-    `restrict-seccomp-strict`;
+    `disallow-latest-tag`, `require-requests-limits`,
+    `disallow-privileged-containers` and `restrict-seccomp-strict` for the
+    Deployment `web`;
   - `kyverno apply` with `--resource=compiled` applies the policies to 0
     resources and exits 0;
   - `conftest test --combine` with `policy/` exits 0 for
@@ -2036,11 +2036,10 @@ Deployment's pod labels, which takes two files at once.
   not those of its subdirectories, and Kapitan writes a target's objects
   into a subdirectory per namespace. `check` therefore names every file.
 
-  `restrict-seccomp-strict` at the pinned commit reads a missing
-  `seccompProfile` as `RuntimeDefault`, so it passes `noncompliant`, whose
-  pod sets no seccomp profile. The Pod Security Standards' restricted
-  profile forbids the absence of a profile. The post says so, and `check`
-  fails once the policy changes.
+  `noncompliant`'s pod sets no seccomp profile, which the Pod Security
+  Standards' restricted profile forbids. `restrict-seccomp-strict` on
+  `release-1.19` read a missing `seccompProfile` as `RuntimeDefault` and
+  passed the pod. On `release-1.20` it reports the pod.
 
   - Test: `examples` workflow, job `policy-checks`; `manual:` with the
     resources removed from `compliant`, `check` failed on
@@ -2053,7 +2052,7 @@ Deployment's pod labels, which takes two files at once.
     282e77f on `renovate/kyverno-policies-digest` with the policies pin set
     back to 790d5e5, and v1.19.2 and v0.71.1 with the sha256 of their
     linux x86_64 archives with the CLI at v1.19.1 and conftest at v0.71.0
-  - Since: #148
+  - Since: #148; `restrict-seccomp-strict` reported: #246
 
 - EX-27a: `policy-checks/check` MUST fail unless, in a new kind cluster
   with Kyverno from the `install.yaml` of the CLI's version and the same
@@ -2075,6 +2074,14 @@ Deployment's pod labels, which takes two files at once.
   the admitted one shows Kyverno auditing and not a webhook that is not
   configured yet.
 
+  Before the first dry run `check` waits for each policy's condition
+  `WebhookConfigured`, not for its `ready`. From Kyverno 1.20 a policy is
+  `ready` only once the reports controller may read every resource it
+  matches. The pod-security policies of `release-1.20` match
+  `pods/ephemeralcontainers`, which the reports controller's ClusterRole
+  in `install.yaml` 1.20.0 does not grant, so `ready` stays false while
+  admission already enforces them.
+
   Not tested: the workflow template `.github/workflows/policy.yml`, which
   needs a repository whose root the consumer workflow compiles; whether the
   consumer workflow's output rules (registry SEC-12) stop `noncompliant` on
@@ -2083,8 +2090,12 @@ Deployment's pod labels, which takes two files at once.
 
   Related: EX-4, EX-6, EX-12
 
-  - Test: `examples` workflow, job `policy-checks`
-  - Since: #148
+  - Test: `examples` workflow, job `policy-checks`; `manual:` on kind with
+    Kyverno 1.20.0, 17 of 21 policies stayed `ready: false` with
+    `RBACPermissionsGranted` False for `pods/ephemeralcontainers`, the
+    `WebhookConfigured` wait passed and a privileged `podinfo:latest`
+    Deployment was denied (2026-12-07)
+  - Since: #148; `WebhookConfigured` wait: #246
 
 ## Kapitan refs and External Secrets
 

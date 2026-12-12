@@ -33,11 +33,11 @@ indent() { sed 's/^/  /'; }
 # the release branch of that minor version. The branch is the comment of
 # the commit pin, which Renovate moves along the branch only (EX-27).
 # renovate: datasource=github-release-attachments depName=kyverno/kyverno
-KYVERNO_VERSION=v1.19.2
-KYVERNO_SHA256=4f785937dc7fe49a0731108b15def1538923c73d9236255bc69d94d498037969
+KYVERNO_VERSION=v1.20.0
+KYVERNO_SHA256=a93cbe980ce77142f6a5b2c0fdee72a2aaa7b1d0434116d2adbed1909dc9483e
 # renovate: datasource=github-digest depName=kyverno/policies
-KYVERNO_POLICIES_COMMIT=282e77f6d54e1e1a636190ff2dacc3d02c2d689c # release-1.19
-cli=v$(kyverno version | sed -n 's/^Version: //p')
+KYVERNO_POLICIES_COMMIT=3a7e5e95cb2e19c91e928dbc232a5c182903fe53 # release-1.20
+cli=$(kyverno version | sed -n 's/^Version: v\{0,1\}/v/p') # 1.20 prints the v, 1.19 did not
 if [[ $cli != "$KYVERNO_VERSION" ]]; then
   echo "EX-27: the Kyverno CLI is $cli, the cluster would run $KYVERNO_VERSION" >&2
   exit 1
@@ -125,20 +125,15 @@ if out=$(kyverno_apply noncompliant); then
   echo "EX-27: Kyverno passed noncompliant" >&2
   exit 1
 fi
-for policy in disallow-latest-tag require-requests-limits disallow-privileged-containers; do
+# From release-1.20 the vpol restrict-seccomp-strict reports a missing
+# seccompProfile, as the restricted profile requires.
+for policy in disallow-latest-tag require-requests-limits disallow-privileged-containers restrict-seccomp-strict; do
   grep -q "^policy $policy -> resource noncompliant/Deployment/web failed:" <<<"$out" || {
     echo "$out" >&2
     echo "EX-27: Kyverno did not report $policy for noncompliant" >&2
     exit 1
   }
 done
-# The vpol restrict-seccomp-strict reads a missing seccompProfile as
-# RuntimeDefault; the restricted profile forbids the absence of a profile.
-if grep -q '^policy restrict-seccomp-strict -> ' <<<"$out"; then
-  echo "$out" >&2
-  echo "EX-27: restrict-seccomp-strict now fails noncompliant, which sets no seccomp profile; the post says it passes" >&2
-  exit 1
-fi
 echo "EX-27: kyverno apply on noncompliant exited non-zero:"
 indent <<<"$out"
 
@@ -237,8 +232,10 @@ for f in "${policies[@]}"; do
   args+=(-f "$f")
 done
 apply "${args[@]}"
-kubectl wait --for=jsonpath='{.status.conditionStatus.ready}'=true validatingpolicies.policies.kyverno.io \
-  --all --timeout=60s >/dev/null
+# EX-27a: admission needs the webhook, not ready, which from Kyverno 1.20
+# also needs reporting permissions that install.yaml does not grant.
+kubectl wait --for=jsonpath="{.status.conditionStatus.conditions[?(@.type=='WebhookConfigured')].status}"=True \
+  validatingpolicies.policies.kyverno.io --all --timeout=60s >/dev/null
 apply -f compiled/noncompliant/noncompliant-namespace.yml
 
 # EX-27a: the noncompliant Deployment through admission, without creating
