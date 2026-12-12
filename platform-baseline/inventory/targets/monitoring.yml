@@ -34,6 +34,11 @@ parameters:
         platform:
           labels:
             grafana: platform
+          # Grafana 13 updates its bundled data source plugins at start, and the
+          # operator's read-only root filesystem leaves them removed after that.
+          config:
+            plugins:
+              preinstall_auto_update: "false"
       datasources:
         prometheus:
           uid: prometheus
