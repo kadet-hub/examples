@@ -86,7 +86,9 @@ sha256sum -c --quiet <<EOF
 $KUBEVIRT_SHA256  $tmp/kubevirt-operator.yaml
 $CDI_SHA256  $tmp/cdi-operator.yaml
 EOF
-kubectl apply -f "$tmp/kubevirt-operator.yaml" -f "$tmp/cdi-operator.yaml" >/dev/null
+# Server-side: KubeVirt's CRD exceeds the 262144 bytes of kubectl's
+# last-applied annotation.
+kubectl apply --server-side -f "$tmp/kubevirt-operator.yaml" -f "$tmp/cdi-operator.yaml" >/dev/null
 kubectl wait --for=condition=Established crd/kubevirts.kubevirt.io crd/cdis.cdi.kubevirt.io
 kubectl apply -f infra.yaml
 kubectl apply -f compiled/infra/kubevirt-kv.yaml

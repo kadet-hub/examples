@@ -1249,6 +1249,10 @@ the ServiceAccount `kubevirt-csi-controller-sa` before the rest, because
 the token controller deletes a token Secret whose ServiceAccount does not
 exist yet (generator README, Prerequisites).
 
+It applies the two operator manifests server-side. The CRD `kubevirts` of
+KubeVirt 1.10.0 exceeds the 262144 bytes that the last-applied annotation
+of a client-side apply may hold.
+
 CDI has no StorageProfile entry for kind's `rancher.io/local-path`
 provisioner, and the driver's DataVolumes name no access mode. `check`
 therefore patches the StorageProfile `standard` with `ReadWriteOnce` and
