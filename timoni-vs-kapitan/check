@@ -18,7 +18,7 @@ cleanup() {
 trap cleanup EXIT
 py=(uv run --quiet --python 3.13 --with 'kapitan[omegaconf,reclass-rs]==0.36.3' --with omegaconf==2.4.0.dev4)
 # renovate: datasource=docker depName=mirror.gcr.io/library/registry
-REGISTRY_IMAGE=mirror.gcr.io/library/registry:3.1.4@sha256:638d463b27fba27db23aede408d3460dbf887a5062d5035d05cfeea5505df1e7
+REGISTRY_IMAGE=mirror.gcr.io/library/registry:3.1.4@sha256:478f5cb50b0be69cec368703677c25cfc92f69b47dc35ad0d79f797f461f00d2
 export TIMONI_CACHING=false
 
 # Fetch the pinned kadet-hub generator: check its attestation, then pull by digest.
