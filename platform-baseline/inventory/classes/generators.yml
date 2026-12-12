@@ -14,7 +14,7 @@ parameters:
         source: ghcr.io/kadet-hub/prometheus-operator:1.1.7@sha256:959f544b5599d950b74db00a226a23741967219a7ae5d867533c2d80d2b81371
         output_path: lib/prometheus-operator
       - type: oci
-        source: ghcr.io/kadet-hub/external-secrets:1.0.6@sha256:184e8a60f92c0c09eae32973ceaf909b2da53457e88233161ffb90c4b9a63e60
+        source: ghcr.io/kadet-hub/external-secrets:1.1.0@sha256:13180ca9c04e7bb0ff1418e7d2c98d832b1e95cc98eb44de651534a65e72d069
         output_path: lib/external-secrets
       - type: oci
         source: ghcr.io/kadet-hub/velero:1.0.3@sha256:ec020fce4fa3eeb6acb5c77087b876f1f9cae99488493a3f4ce1e5050c68ff43
