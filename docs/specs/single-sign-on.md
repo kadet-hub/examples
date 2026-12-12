@@ -179,6 +179,25 @@ Synapse `restricted`.
   jar, Keycloak redirects back at once. That second and third login
   without a password is the single sign-on.
 
+  The diagram shows the outcomes of a login at Gitea, Open WebUI and Miniflux.
+
+  ```mermaid
+  flowchart TD
+    accTitle: Outcomes of a login through Keycloak
+    accDescr: A browser without a Keycloak session gets the login form, a browser with one is redirected back at once. The app then exchanges the code and admits or refuses the user by group. The wrong issuer of Miniflux, which stops the login before Keycloak, and the first account of Open WebUI, which skips the group check, are left out.
+    start["The app's login URL redirects to Keycloak"] --> session{"Keycloak session in the cookie jar?"}
+    session -->|no| form["Keycloak's login form"]
+    form --> password{"Password right?"}
+    password -->|no| again["The form again with 'Invalid username or password.', no app session"]
+    password -->|yes| code["Redirect to the app's redirect URI with a code"]
+    session -->|"yes, single sign-on"| code
+    code --> exchange["The app exchanges the code over its own connection to Keycloak"]
+    exchange --> group{"Does the app admit the user's groups?"}
+    group -->|"yes, or Miniflux without a group restriction"| signed["App session"]
+    group -->|"Gitea, not in git"| prohibited["Sign-In Prohibited, no session"]
+    group -->|"Open WebUI, not in chat"| auth["Back to /auth with an error, no session"]
+  ```
+
   Not tested: logout, back-channel logout and token refresh, a second
   factor, more than one Keycloak instance, TLS between browser and apps,
   a real DNS or ingress in front of Keycloak, and changes to the realm

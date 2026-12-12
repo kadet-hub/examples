@@ -430,6 +430,39 @@ a port-forward to its Service.
   that server or through `matrix.org`, Synapse's default trusted key
   server, is not checked.
 
+  The diagram shows the join, with the two failing variants of EX-33a.
+
+  ```mermaid
+  sequenceDiagram
+    accTitle: A join across two federated homeservers
+    accDescr: The admin of a.example.test joins a room of b.example.test through both Synapse servers and the TLS proxy of b.example.test. Without the whitelist the join ends with 502, without the option federation on b.example.test with 404. The lookups of the server name and of keys are left out.
+    participant A as Admin of a.example.test
+    participant SA as Synapse of a
+    participant P as TLS proxy of b
+    participant SB as Synapse of b
+    participant B as Admin of b.example.test
+    B->>SB: send a message to the public room
+    A->>SA: join the room by its alias
+    alt a without ip_range_whitelist (EX-33a)
+      SA-->>A: 502
+    else b without the option federation (EX-33a)
+      SA->>P: look up the alias over TLS
+      P->>SB: forward to port 8008
+      SB-->>P: 404
+      P-->>SA: 404
+      SA-->>A: 404
+    else both set (EX-33)
+      SA->>P: look up the alias and fetch the room over TLS
+      P->>SB: forward to port 8008
+      SB-->>P: the room
+      P-->>SA: the room
+      A->>SA: read the message, send a reply
+      SA->>P: federation sender
+      P->>SB: forward to port 8008
+      B->>SB: read the reply
+    end
+  ```
+
   Related: EX-4, EX-6, EX-12, EX-17
 
   - Test: `examples` workflow, job `matrix-federation`: the deploy in
@@ -537,6 +570,38 @@ a knowledge base and adds the file to it.
   `chat`, `temperature: 0` and the knowledge base as a file of the type
   `collection`. Open WebUI then searches the knowledge base in Qdrant with
   the embedding of the question and adds the chunks it finds to the prompt.
+
+  The diagram shows how the document gets into Qdrant and how a question is answered with it and without Qdrant.
+
+  ```mermaid
+  sequenceDiagram
+    accTitle: Retrieval through Open WebUI, LiteLLM, Ollama and Qdrant
+    accDescr: Open WebUI embeds the document and the question through LiteLLM, searches Qdrant and asks the chat model. When Qdrant is scaled to zero it asks without context. The answers of Ollama to LiteLLM the check of the vector in Qdrant and the question without a knowledge base are left out.
+    participant T as tests/rag.sh
+    participant W as Open WebUI
+    participant L as LiteLLM
+    participant O as Ollama
+    participant Q as Qdrant
+    T->>W: add tests/document.md to a knowledge base
+    W->>L: embed the chunks, model embedding
+    L->>O: nomic-embed-text
+    L-->>W: vectors
+    W->>Q: store the chunks with their vectors
+    T->>W: question with the knowledge base
+    W->>L: embed the question, model embedding
+    L->>O: nomic-embed-text
+    L-->>W: vector
+    W->>Q: search the knowledge base
+    alt Qdrant runs (EX-31)
+      Q-->>W: chunks, added to the prompt
+    else Qdrant scaled to zero (EX-31a)
+      W->>W: log the failed query, go on without context
+    end
+    W->>L: prompt, model chat
+    L->>O: qwen2.5
+    L-->>W: answer
+    W-->>T: answer, with the door code only if Qdrant runs
+  ```
 
   Related: EX-4, EX-6, EX-12, EX-17
 

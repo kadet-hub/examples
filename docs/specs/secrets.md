@@ -55,6 +55,34 @@ recipient the target lists under `kapitan.secrets.gpg.recipients`. The key
 is created by `check` in a keyring of its own and exists for one run, so
 the ref goes to a temporary refs path. A repository commits `refs/`.
 
+The diagram shows the way of both secrets: the secret ID through the gpg ref, the admin token from Vault.
+
+```mermaid
+sequenceDiagram
+  accTitle: Bootstrap secret and runtime secret
+  accDescr: The secret ID of the AppRole reaches the cluster as a revealed gpg ref. External Secrets uses it to read the admin token from Vault into the Secret that Vaultwarden reads at its start, also after a rotation. The negative cases of EX-26 without a key are left out.
+  participant C as check
+  participant V as Vault
+  participant E as External Secrets
+  participant S as Secret vaultwarden
+  participant W as Vaultwarden
+  C->>V: admin token, policy and AppRole
+  V-->>C: secret ID
+  C->>C: write the secret ID as a gpg ref, compile without --reveal
+  C->>E: apply the revealed Secret vault-approle, SecretStore and ExternalSecret
+  E->>V: log in with the role ID and the secret ID
+  V-->>E: admin token
+  E->>S: write ADMIN_TOKEN
+  C->>W: apply the whole target once the Secret exists
+  S-->>W: ADMIN_TOKEN when the container starts
+  C->>V: write a new admin token
+  E->>V: read the token again
+  E->>S: write the new ADMIN_TOKEN within 60 seconds
+  Note over W: accepts only the old token until the restart
+  C->>W: kubectl rollout restart
+  S-->>W: new ADMIN_TOKEN when the container starts
+```
+
 - EX-26: `secrets-end-to-end/check` MUST fail unless the recipe and the
   generators pass the checks of EX-17 and EX-4, and:
 
@@ -165,6 +193,40 @@ Kapitan checks a token with `auth/token/lookup-self` before it reads
 anything (hvac's `is_authenticated`). OpenBao's `default` policy grants
 that path. A token without it is refused by Kapitan before any read, with
 an error that names the token as invalid or expired.
+
+The diagram shows a reveal, from the consumer's login to the values or one of the three refusals.
+
+```mermaid
+sequenceDiagram
+  accTitle: Reveal of a vaultkv ref
+  accDescr: A consumer logs in to OpenBao, passes the token to Kapitan, and Kapitan checks the token before it reads the values. The move from gpg to vaultkv refs, the address kept in a ref file and the changed value of EX-35a are left out.
+  participant C as Consumer, runner or Job
+  participant K as Kapitan
+  participant O as OpenBao
+  participant A as API server
+  C->>O: log in with an AppRole or a ServiceAccount token
+  opt ServiceAccount token
+    O->>A: TokenReview
+  end
+  break ServiceAccount other (EX-35a)
+    O-->>C: 403
+  end
+  O-->>C: token
+  C->>K: refs --reveal with VAULT_TOKEN and VAULT_ADDR
+  K->>O: auth/token/lookup-self
+  alt token without the default policy (EX-35a)
+    O-->>K: refused
+    K-->>C: Vault Authentication Error
+  else default policy alone (EX-35a)
+    K->>O: read secret/app
+    O-->>K: refused
+    K-->>C: Permission Denied
+  else default and read policy (EX-35)
+    K->>O: read secret/app
+    O-->>K: values
+    K-->>C: revealed Secret
+  end
+```
 
 - EX-35: `openbao-refs/check` MUST fail unless the generator passes the
   checks of EX-4 and, with OpenBao in a new kind cluster:

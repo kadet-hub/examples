@@ -128,6 +128,33 @@ and fails when there is none. Argo CD's documentation warns that a plugin
 that prints nothing makes an Application with `prune` delete its
 resources.
 
+The diagram shows how a commit reaches the cluster through the plugin.
+
+```mermaid
+sequenceDiagram
+  accTitle: Argo CD compiles the Kapitan project in the sidecar
+  accDescr: The check pushes the project with the verified recipe and generator to the Git server. Argo CD hands the target to the plugin in the sidecar, which compiles it or fails when there is no YAML file. The token and egress tests of EX-24 are left out.
+  participant C as check
+  participant G as Git server
+  participant A as Argo CD
+  participant S as Sidecar with the plugin
+  C->>C: verify and pull the recipe and the generator (EX-17, EX-4)
+  C->>G: push .kapitan, fetch/, inventory/, recipe and generator
+  C->>A: apply the Application with plugin and TARGET
+  A->>G: read the pushed commit
+  A->>S: generate with ARGOCD_ENV_TARGET
+  S->>S: kapitan compile without --fetch
+  alt no YAML file under the compiled target
+    S-->>A: generate fails
+  else
+    S-->>A: every .yml and .yaml file
+    A->>A: sync, one replica
+  end
+  C->>G: push a commit with two replicas
+  C->>A: set the annotation refresh: normal
+  Note over A,S: The same steps run at the new commit
+```
+
 - EX-24: `argocd-cmp/check` MUST fail unless the recipe and the generator
   pass the checks of EX-17 and EX-4, and, in a new kind cluster with Argo
   CD and the sidecar:

@@ -200,6 +200,28 @@ schedule instead of trusting the state on the publishing day.
   `main` ruleset requires, so the ruleset need not change when a job is
   added. A job left out of its `needs` is not gated.
 
+  The diagram shows which scripts a run starts and how `ci` decides.
+
+  ```mermaid
+  flowchart TD
+    accTitle: Job selection and verdict of the examples workflow
+    accDescr: A push to main, the weekly run and a manual run start every script. On a pull request the job changes selects the jobs. The job ci fails unless every other job succeeded or was skipped. The job pins, which needs a Renovate branch as well, and the cancelled runs of EX-34 are left out.
+    run["Run of the examples workflow"] --> trigger{"Pull request?"}
+    trigger -->|"no (EX-2)"| all["Every script runs"]
+    trigger -->|"yes (EX-2a)"| diff["changes diffs the merge commit against the base branch"]
+    diff --> whole{"examples.yml changed outside env and jobs, or in the job changes?"}
+    whole -->|yes| all
+    whole -->|no| list["changes lists the folders and jobs the pull request affects"]
+    list --> listed{"Job on the list?"}
+    listed -->|yes| script["The job runs"]
+    listed -->|no| skip["The job is skipped"]
+    all --> ci{"Every other job succeeded or was skipped? (EX-16)"}
+    script --> ci
+    skip --> ci
+    ci -->|yes| pass["ci passes"]
+    ci -->|no| fail["ci fails"]
+  ```
+
   - Test: `examples` workflow, job `ci`; `manual:` it failed on #88 while
     `advisories` failed
   - Since: #88
@@ -353,6 +375,23 @@ shows under `/recipes/`.
   status` or `wait`, or Chainsaw.
   The watch sits in `check` because Chainsaw runs the operations of a test
   one after another and has none that runs beside an assert.
+
+  The diagram shows how the watch decides that a pod is broken.
+
+  ```mermaid
+  flowchart TD
+    accTitle: The watch for broken pods
+    accDescr: The watch polls the pods of all namespaces every 10 seconds and stops the check when the same pod is broken on two polls in a row. The timeout of a rollout status or wait is left out.
+    poll["Poll the pods of all namespaces every 10 seconds"] --> broken{"A container waits with one of the four reasons, or restarted more than three times?"}
+    broken -->|no| ended{"Chainsaw or check ended?"}
+    broken -->|yes| twice{"Same pod broken on the poll before?"}
+    twice -->|no| ended
+    ended -->|no| poll
+    ended -->|yes| done["The watch ends"]
+    twice -->|yes| print["Print the pod's description and its containers' logs"]
+    print --> stop["Stop the rollout status, the wait or Chainsaw"]
+    stop --> fail["check fails"]
+  ```
 
   When a `rollout status` or `wait` of an operator times out, `check` prints the
   namespace's events sorted by time, `kubectl get pods -o wide`, and the
