@@ -55,4 +55,4 @@ which fails on the issuer. `KEEP=1 ./check` keeps the cluster
   `No session cookie found`, and `check` does not repeat it.
 
 The other gaps are listed under EX-32 to EX-32c in
-[docs/specs/examples.md](../docs/specs/examples.md).
+[docs/specs/single-sign-on.md](../docs/specs/single-sign-on.md).

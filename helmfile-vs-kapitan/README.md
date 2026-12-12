@@ -10,7 +10,7 @@ environments `dev` and `prod`. `helmfile/` deploys it with Helmfile,
 `kapitan compile`, and fails unless the normalized manifests are equal.
 It then deploys `prod` to a kind cluster, with `helmfile sync` and with
 `kubectl apply` of Kapitan's output, and has podinfo store a key in Valkey.
-Requirements: EX-21 in [docs/specs/examples.md](../docs/specs/examples.md).
+Requirements: EX-21 in [docs/specs/tool-comparisons.md](../docs/specs/tool-comparisons.md).
 
 The Valkey password exists only while `check` runs. Helmfile reads it from
 `VALKEY_PASSWORD` through vals, Kapitan from a ref in a temporary refs
