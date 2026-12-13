@@ -55,8 +55,8 @@ env:
   JB_VERSION: v0.6.0
   JB_SHA256: 78e54afbbc3ff3e0942b1576b4992277df4f6beb64cddd58528a76f0cd70db54
   # renovate: datasource=github-release-attachments depName=stefanprodan/timoni
-  TIMONI_VERSION: v0.37.0
-  TIMONI_SHA256: bfbc3e7b6819a290bf92b2251defba325c0f7aeaeb4c46f1ed02614a4fe40ae7
+  TIMONI_VERSION: v0.38.0
+  TIMONI_SHA256: ca7a2f5e5a322dce76a1e33220584d61195e987af90eea47f26a5635dc5a3c41
   # renovate: datasource=github-release-attachments depName=kcl-lang/cli
   KCL_VERSION: v0.13.3
   KCL_SHA256: 37c8bf8e965f3f04f512a46fdb1ba471174d7d4592a831123115bcedb77d2633
