@@ -221,7 +221,7 @@ EXTERNAL_SECRETS_SHA256=34cf25e951da2aeefe465e6767036272a1db1f713b9be6a1b7bc811a
 GRAFANA_OPERATOR_VERSION=v5.26.0
 GRAFANA_OPERATOR_SHA256=579a7ce3b57c096f8f661eb82db7fd579ad1d8c304b0da1fe224b4374efc1bdc
 # renovate: datasource=github-tags depName=argoproj/argo-cd
-ARGOCD_COMMIT=79451a971995f2e3d61cb6dd222755f78c172afd # v3.6.4
+ARGOCD_COMMIT=3d73af9026d331c8f939192cf76d7114dd39d8b7 # v3.6.6
 # EX-7: ECR Public throttles anonymous pulls from runners (429); the same tag
 # from the mirror, pinned by digest. The tag is the one Argo CD's manifest names.
 # renovate: datasource=docker depName=mirror.gcr.io/library/redis
