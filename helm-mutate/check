@@ -209,8 +209,8 @@ else
   # renovate: datasource=github-tags depName=argoproj/argo-cd
   ARGOCD_COMMIT=3d73af9026d331c8f939192cf76d7114dd39d8b7 # v3.6.6
   # renovate: datasource=github-release-attachments depName=fluxcd/flux2
-  FLUX_VERSION=v2.10.1
-  FLUX_SHA256=4db2fb9ce179622327d3a9a36a765bbfc0329fd50690e8d37da7dd0918b09392
+  FLUX_VERSION=v2.10.2
+  FLUX_SHA256=428a968ef6b2bcb3c2b9b99ec03add8cf2384374c2df3fedb2e8c32e3c8fc374
   # EX-7: ECR Public throttles anonymous pulls from runners (429); the same tag
   # from the mirror, pinned by digest. The tag is the one Argo CD's manifest names.
   # renovate: datasource=docker depName=mirror.gcr.io/library/redis
