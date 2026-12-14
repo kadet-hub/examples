@@ -231,7 +231,7 @@ REDIS_IMAGE=mirror.gcr.io/library/redis:8.10.1-alpine@sha256:ef216d85ec44f4fdf7c
 # renovate: datasource=docker depName=docker.io/velero/velero
 VELERO_IMAGE=docker.io/velero/velero:v1.18.4@sha256:c89fb5b6d1fd6afd368e0f483e6f5555fd62851a1eada8ac5c72482e674ca17b
 # renovate: datasource=docker depName=docker.io/velero/velero-plugin-for-aws
-VELERO_AWS_IMAGE=docker.io/velero/velero-plugin-for-aws:v1.14.4@sha256:c85a7fa803569e3128c33e4f5766f84ab156c8d171c9f1dd2715581d45ce98fa
+VELERO_AWS_IMAGE=docker.io/velero/velero-plugin-for-aws:v1.15.0@sha256:cb8fdbefc54e2d99b124f6611bc8cad31a1e546689dfb2a32c9307339c492750
 manifest() { # url sha256 file
   curl -fsSL -o "$tmp/$3" "$1"
   echo "$2  $tmp/$3" | sha256sum -c --quiet
