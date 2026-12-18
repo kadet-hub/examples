@@ -7,11 +7,11 @@ parameters:
         source: ghcr.io/kadet-hub/recipes/immich:1.0.1@sha256:f306966e147c2a3966fe7e5bdf4ca3749566fa9b311c942b47b8c93b592400f7
         output_path: inventory/classes/recipes/immich
       - type: oci
-        source: ghcr.io/kadet-hub/recipes/postgresql:1.1.1@sha256:1e8465058c256cc86995dc8d6f1eb2f095df244fadcaf756935599f4d9ead6a9
+        source: ghcr.io/kadet-hub/recipes/postgresql:1.2.0@sha256:a2b4510b0a7add485defd8d54b2de554283dc479ffe62559f91279e8495c860b
         output_path: inventory/classes/recipes/postgresql
       - type: oci
-        source: ghcr.io/kadet-hub/recipes/valkey:1.0.3@sha256:a50d43cf9080b58040cf84909b0cd7497392709a23f5759e985bd912a9137ce5
+        source: ghcr.io/kadet-hub/recipes/valkey:1.0.4@sha256:395713560b33a28d2b82be8b0174f3f2940ff8dc3dca55a27313119cdca77de0
         output_path: inventory/classes/recipes/valkey
       - type: oci
-        source: ghcr.io/kadet-hub/recipes/cnpg:1.0.3@sha256:f38aafdaf2a7ff8fe9a3356e435d05d23f0e7584299f7b326d7f25f2500a2343
+        source: ghcr.io/kadet-hub/recipes/cnpg:1.0.4@sha256:4386f5c8f1f613105b47a517434917e1a318cc51920b10b1fc257bfbcedb6ca5
         output_path: inventory/classes/recipes/cnpg
