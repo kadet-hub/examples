@@ -5,7 +5,7 @@ parameters:
       target: ${_reclass_:name:short}
     dependencies:
       - type: oci
-        source: ghcr.io/kadet-hub/kubernetes:1.16.0@sha256:7c6a790b21c8c378022a894f16850665092684326598f6974de65a3a4c4e44b7
+        source: ghcr.io/kadet-hub/kubernetes:1.18.0@sha256:24f4056c6ea9c4566223834d47d0ddb952564ed4a1b53f930059322b3ec2b4f5
         output_path: lib/kubernetes
       - type: oci
         source: ghcr.io/kadet-hub/terraform-aws:0.1.5@sha256:f86252c5a6644c0d181af5c4848871861cd6f92fe5fabd199e031067e58d165f
