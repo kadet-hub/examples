@@ -207,7 +207,7 @@ else
   # Argo CD publishes its manifest in the repository only, so it is pinned by
   # the commit of its tag (EX-3).
   # renovate: datasource=github-tags depName=argoproj/argo-cd
-  ARGOCD_COMMIT=3d73af9026d331c8f939192cf76d7114dd39d8b7 # v3.6.6
+  ARGOCD_COMMIT=803c55c4f03d8800ec228b9c24dd302c23df2ec1 # v3.6.7
   # renovate: datasource=github-release-attachments depName=fluxcd/flux2
   FLUX_VERSION=v2.10.2
   FLUX_SHA256=428a968ef6b2bcb3c2b9b99ec03add8cf2384374c2df3fedb2e8c32e3c8fc374
