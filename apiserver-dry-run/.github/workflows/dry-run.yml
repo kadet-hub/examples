@@ -16,8 +16,8 @@ jobs:
       KUBE_APISERVER_SHA256: e577946745b75dde78963ea034a0bc5928226af7be96523cc6ce1e0bac134715
       KUBECTL_SHA256: dbb78632a3ce9f64c5dbe98bf4200d3063ef67f806745cdf95caf0e1497f4ca8
       # renovate: datasource=github-release-attachments depName=etcd-io/etcd
-      ETCD_VERSION: v3.7.4
-      ETCD_SHA256: a0d47d07d081c12611fe69dc81a16ae8dd758401c0fe3a83d508823a1dac558e
+      ETCD_VERSION: v3.7.5
+      ETCD_SHA256: c94423a71b2fd7ce4f291968ae7d7bc76194ee16b99d2d8a83001f25f64712b4
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
