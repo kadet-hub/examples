@@ -4,7 +4,7 @@ parameters:
       target: app-db
     dependencies:
       - type: oci
-        source: ghcr.io/kadet-hub/cloudnative-pg:1.1.2@sha256:b17a561ad5867309ff024691e9427375202801588d546da1d6a6cc48e0cc1444
+        source: ghcr.io/kadet-hub/cloudnative-pg:1.1.3@sha256:0c6277ff6f093cee6046a717ae0fffabd6097751c06bc58eefe55564bd0ed0fb
         output_path: lib/cloudnative-pg
     compile:
       - output_path: manifests/
