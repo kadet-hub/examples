@@ -23,5 +23,5 @@ parameters:
         source: ghcr.io/kadet-hub/argocd:1.2.0@sha256:d9d3b23a8170b1e9e798c7f2c59599fa4fc407a0bd269e34f2e01137528dd87b
         output_path: lib/argocd
       - type: oci
-        source: ghcr.io/kadet-hub/grafana:1.0.3@sha256:a31a55e6eb06eeb6c28ed61e12b8971b0c23ab446eb3f8d7e43bd1b290cbf836
+        source: ghcr.io/kadet-hub/grafana:1.0.5@sha256:956c7cf95503a0694c153f01725e21241b2026a84fe83201fede78b2848acce9
         output_path: lib/grafana
