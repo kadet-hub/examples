@@ -4,7 +4,7 @@ parameters:
       target: ${_kapitan_.name.short}
     dependencies:
       - type: oci
-        source: ghcr.io/kadet-hub/kubernetes:1.16.0@sha256:7c6a790b21c8c378022a894f16850665092684326598f6974de65a3a4c4e44b7
+        source: ghcr.io/kadet-hub/kubernetes:1.18.1@sha256:acfb8b389de5912b082da3f83c12a413ef144396fb6f77842d275be266e10016
         output_path: lib/kubernetes
     compile:
       - input_type: kadet
