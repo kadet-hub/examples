@@ -20,7 +20,7 @@ parameters:
           cpu:
             cores: 2
           memory: 2Gi
-          image: quay.io/containerdisks/debian:13@sha256:8a135564238310fe5f8a649b7f02785ccc3d711aeb822246d8393526e8cb9024
+          image: quay.io/containerdisks/debian:13@sha256:3218fb46ce5696fec1b1409dde8787c395eb4feae37872d76171f619fdbe0a7d
           cloudinit: |
             #!/bin/bash
             set -euo pipefail
