@@ -9,5 +9,5 @@ parameters:
         source: ghcr.io/kadet-hub/argocd:1.2.0@sha256:d9d3b23a8170b1e9e798c7f2c59599fa4fc407a0bd269e34f2e01137528dd87b
         output_path: lib/argocd
       - type: oci
-        source: ghcr.io/kadet-hub/flux:1.1.0@sha256:530197d33c9b97a78c33c1107cd760bf43627eb9fd703ef582ef4e0b806e5b90
+        source: ghcr.io/kadet-hub/flux:1.1.4@sha256:8e8ecc028b5df8d101cd77a5f3d435c1726d90fe65f7d17194c9a5c7151b010e
         output_path: lib/flux
