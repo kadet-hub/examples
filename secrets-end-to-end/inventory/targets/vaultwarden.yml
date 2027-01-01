@@ -14,7 +14,7 @@ parameters:
           - name: secrets-end-to-end@example.com
     dependencies:
       - type: oci
-        source: ghcr.io/kadet-hub/external-secrets:1.1.0@sha256:13180ca9c04e7bb0ff1418e7d2c98d832b1e95cc98eb44de651534a65e72d069
+        source: ghcr.io/kadet-hub/external-secrets:1.1.1@sha256:ab2febc2af64602289bcc73436b38e16980e1dfcfa30e4f795f7b581a4e83c6c
         output_path: lib/external-secrets
     compile:
       # The recipe's Secret vaultwarden. External Secrets writes a Secret of
