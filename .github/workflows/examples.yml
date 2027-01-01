@@ -76,8 +76,8 @@ env:
   TALOSCTL_VERSION: v1.14.8
   TALOSCTL_SHA256: cb13f4841d9c41763bf5e95a8a069bfac5d5e914bb99d4d0f3d53ce3b63a7ece
   # renovate: datasource=github-release-attachments depName=opentofu/opentofu
-  TOFU_VERSION: v1.13.13
-  TOFU_SHA256: a3abfbe70027d0fe860b3c47d8fb4cdc7c306a74cc7ffaf1761cd7a99234088f
+  TOFU_VERSION: v1.13.14
+  TOFU_SHA256: 6edc1135bf241ebed97821e0e818fdc0ce4e374e1650af6591002811b3a8b09c
   # renovate: datasource=github-release-attachments depName=kubevirt/kubevirt
   VIRTCTL_VERSION: v1.10.0
   VIRTCTL_SHA256: a46a344917e7131c5bdebcc186804b16127b9b6606525e39beacfbb9e326e737
