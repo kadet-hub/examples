@@ -3,5 +3,5 @@ parameters:
   kapitan:
     dependencies:
       - type: oci
-        source: ghcr.io/kadet-hub/recipes/miniflux:1.0.2@sha256:51ff0d68d0913f7c6a364aaa95821d48dfbb9bf234d5542bef4ae34b731ab6e5
+        source: ghcr.io/kadet-hub/recipes/miniflux:1.0.3@sha256:0c2eb215838135e215cf8005331cb3e086ef2fd040182ba26cef2a122caf6141
         output_path: inventory/classes/recipes/miniflux
