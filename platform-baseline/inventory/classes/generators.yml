@@ -11,7 +11,7 @@ parameters:
         source: ghcr.io/kadet-hub/kyverno:1.1.4@sha256:af3f1376bdc69e261bb75d23c01014a24926e14f52780c86d8e941c524525de6
         output_path: lib/kyverno
       - type: oci
-        source: ghcr.io/kadet-hub/prometheus-operator:1.1.7@sha256:959f544b5599d950b74db00a226a23741967219a7ae5d867533c2d80d2b81371
+        source: ghcr.io/kadet-hub/prometheus-operator:1.1.8@sha256:a2ab1866e8a711fe23e975ee8854deed1b1febb49a36742dbf8da1959367b1a6
         output_path: lib/prometheus-operator
       - type: oci
         source: ghcr.io/kadet-hub/external-secrets:1.1.1@sha256:ab2febc2af64602289bcc73436b38e16980e1dfcfa30e4f795f7b581a4e83c6c
