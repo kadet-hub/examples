@@ -3,7 +3,7 @@ parameters:
   kapitan:
     dependencies:
       - type: oci
-        source: ghcr.io/kadet-hub/mutate:0.2.1@sha256:cd4bc8f049019b3b873c453e8a2e49eb5f6a3c1fcdef7926ec026c98e6f90627
+        source: ghcr.io/kadet-hub/mutate:0.2.3@sha256:8b6618310991898f1046eb33f7c1373cc6659338f8cb69a461a9308c3bf92f20
         output_path: lib/mutate
       - type: oci
         source: ghcr.io/kadet-hub/argocd:1.2.0@sha256:d9d3b23a8170b1e9e798c7f2c59599fa4fc407a0bd269e34f2e01137528dd87b
