@@ -4,7 +4,7 @@ parameters:
   kapitan:
     dependencies:
       - type: oci
-        source: ghcr.io/kadet-hub/recipes/immich:1.0.2@sha256:f6031bac96e01fa94613f7d36eaf13d26e664417ae3b2c6cb8b81eb82d0c8d4c
+        source: ghcr.io/kadet-hub/recipes/immich:1.0.3@sha256:eb601ebdf860ac7960ec4e007f966e617c3b39c9930d1dc9d6cd4f76ba010eca
         output_path: inventory/classes/recipes/immich
       - type: oci
         source: ghcr.io/kadet-hub/recipes/postgresql:1.2.0@sha256:a2b4510b0a7add485defd8d54b2de554283dc479ffe62559f91279e8495c860b
