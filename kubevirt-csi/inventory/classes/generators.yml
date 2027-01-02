@@ -3,7 +3,7 @@ parameters:
   kapitan:
     dependencies:
       - type: oci
-        source: ghcr.io/kadet-hub/kubevirt:1.4.1@sha256:8c7c007ce7d869a1fab4936b23b53baa117b285896d4c803a38aa27b9b7413eb
+        source: ghcr.io/kadet-hub/kubevirt:1.4.4@sha256:9d87994243799749b25da72c37669739e36b0fc3584c755677f24d531bc08511
         output_path: lib/kubevirt
     compile:
       - input_type: kadet
