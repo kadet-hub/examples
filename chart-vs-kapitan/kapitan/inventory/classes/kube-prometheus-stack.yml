@@ -5,7 +5,7 @@ parameters:
   kapitan:
     dependencies:
       - type: oci
-        source: ghcr.io/kadet-hub/prometheus-operator:1.1.7@sha256:959f544b5599d950b74db00a226a23741967219a7ae5d867533c2d80d2b81371
+        source: ghcr.io/kadet-hub/prometheus-operator:1.1.8@sha256:a2ab1866e8a711fe23e975ee8854deed1b1febb49a36742dbf8da1959367b1a6
         output_path: lib/prometheus-operator
     compile:
       - input_type: kadet
