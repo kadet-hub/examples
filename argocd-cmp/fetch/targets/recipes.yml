@@ -3,5 +3,5 @@ parameters:
   kapitan:
     dependencies:
       - type: oci
-        source: ghcr.io/kadet-hub/recipes/blackbox-exporter:1.0.1@sha256:46692ba7208a46a1c780f098c1c176c2eee6630988c3f07c2b2920a81a051bb4
+        source: ghcr.io/kadet-hub/recipes/blackbox-exporter:1.0.2@sha256:843b5cc0be1dffe5310f5954d6b33c07a3e8e29b3d58e92b90f622ce14877f95
         output_path: inventory/classes/recipes/blackbox-exporter
